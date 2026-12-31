@@ -1,0 +1,23 @@
+{
+  "name": "Launch Sizes",
+  "identifier": "com.launchyay.launch-sizes",
+  "version": "1.0.0",
+  "description": "Frames in the picture sizes that launch pages and directories ask for, and a check of what you drew",
+  "author": "LaunchYay",
+  "homepage": "https://github.com/LaunchYay/sketch-launch-sizes",
+  "appcast": "https://raw.githubusercontent.com/LaunchYay/sketch-launch-sizes/main/appcast.xml",
+  "compatibleVersion": "100",
+  "icon": "icon.png",
+  "commands": [
+    { "name": "Add All Launch Frames", "identifier": "add-all", "script": "script.js", "handlers": { "run": "addAll" } },
+    { "name": "Logo, 512 × 512", "identifier": "add-logo", "script": "script.js", "handlers": { "run": "addLogo" } },
+    { "name": "Link Preview, 1200 × 630", "identifier": "add-preview", "script": "script.js", "handlers": { "run": "addPreview" } },
+    { "name": "Screenshot, 1280 × 720", "identifier": "add-screenshot", "script": "script.js", "handlers": { "run": "addScreenshot" } },
+    { "name": "Small Screenshot, 800 × 450", "identifier": "add-small", "script": "script.js", "handlers": { "run": "addSmall" } },
+    { "name": "Check Selected Frames", "identifier": "check", "script": "script.js", "handlers": { "run": "check" } }
+  ],
+  "menu": {
+    "title": "Launch Sizes",
+    "items": ["add-all", "-", "add-logo", "add-preview", "add-screenshot", "add-small", "-", "check"]
+  }
+}
