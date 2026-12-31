@@ -1,4 +1,5 @@
 name: try
+# Runs the plugin in Sketch itself: a new document, all commands, the check on something drawn.
 on: [push, workflow_dispatch]
 permissions:
   contents: read
@@ -9,19 +10,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: node test/test.js
-      - name: Sketch itself
-        run: |
-          curl -sL -o s.zip https://download.sketch.com/sketch.zip && unzip -q s.zip && ls -d *.app
-          APP="$PWD/Sketch.app"; T="$APP/Contents/MacOS/sketchtool"; ls "$APP/Contents/MacOS" "$APP/Contents/Resources/sketchtool/bin" 2>&1 | head
-          [ -x "$T" ] || T="$APP/Contents/Resources/sketchtool/bin/sketchtool"
-          "$T" --version || true
-          "$T" help run || true
-          mkdir -p ~/Library/Application\ Support/com.bohemiancoding.sketch3/Plugins
-          cp -R "Launch Sizes.sketchplugin" ~/Library/Application\ Support/com.bohemiancoding.sketch3/Plugins/
-          cat > t.js <<'E'
-          const sketch=require('sketch'); console.log('api',sketch.version.sketch,sketch.version.api)
-          E
-          "$T" run-script "$(cat t.js)" --application="$APP" --without-activating --wait-for-exit 2>&1 | tail -20 || true
-          screencapture -x a.png || true
-      - uses: actions/upload-artifact@v4
-        with: { name: shots, path: "*.png" }
+      - name: In Sketch
+        run: bash test/sketch.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: shots, path: "out/*" }
